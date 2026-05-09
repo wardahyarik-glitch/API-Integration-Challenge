@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    *{
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+        cursor: pointer;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    }
+    #user{
+        background-color: white;
+        border-radius: 100px;
+        padding:10px;
+        font-size: 16px;
+        padding-left: 15px;
+        box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.2);
+        margin-top: 15px;
+    }
+    body{
+        background-image: linear-gradient(to right,rgb(1, 1, 30),rgb(54, 11, 140),rgb(171, 61, 79));
+        background-repeat: no-repeat;
+        height: 100%;
+    }
+    #post{
+        background-color: white;
+        border-radius: 10px;
+        font-size: 17px;
+        padding: 10px;
+        box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.2);
+        margin-block: 15px;
+    }
+    #user h3:nth-of-type(1){
+        color: rgb(255, 0, 81);
+    }
+    #post h3:nth-of-type(1){
+        border-bottom: 2px solid rgb(218, 215, 215);
+    }
+    #user.selected{
+        border: 4px solid rgb(197, 4, 4);
+    }
+</style>
+<body>
+    <!-- main content start -->
+     <div id="content" style="display: flex;justify-content: center;margin-bottom: 20px;">
+        <!-- container users container start -->
+        <div style="width: 30%;">
+        <!-- users container start-->
+         <div id="users" style="width: 90%;height: 100%;margin: 0 auto;">
+             <!-- user start-->
+              <div id="user" class="selected">
+                <h3>Yarob</h3>
+                <h3>yarob@gmail.com</h3>
+              </div>
+             <!-- user end-->
+               <!-- user start-->
+              <div id="user">
+                <h3>Omar</h3>
+                <h3>omar@gmail.com</h3>
+              </div>
+             <!-- user end-->
+               <!-- user start-->
+              <div id="user">
+                <h3>Yamen</h3>
+                <h3>yamen@gmail.com</h3>
+              </div>
+             <!-- user end-->
+             <!-- user start-->
+              <div id="user">
+                <h3>Ali</h3>
+                <h3>ali@gmail.com</h3>
+              </div>
+             <!-- user end-->
+             <!-- user start-->
+              <div id="user">
+                <h3>Ahmad</h3>
+                <h3>ahmad@gmail.com</h3>
+              </div>
+             <!-- user end-->
+         </div>
+        <!-- users container end-->
+        </div>
+        <!-- container users container end -->
+         <!-- post container start -->
+            <div id="posts-container" style="width: 70%;height: 100%;background-color:rgb(230, 226, 226) ;margin: 8px;">
+                <!-- posts start -->
+                 <div id="posts" style="width: 95%;margin: 0 auto;">
+                    <!-- post start -->
+                        <div id="post" >
+                            <h3>Hello World</h3>
+                            <h4>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Mollitia dolore quas consectetur ipsam, culpa nemo ab porro fugiat quisquam saepe corrupti suscipit ut? Accusamus similique autem neque esse at inventore.</h4>
+                        </div>
+                    <!-- post end -->
+                    <!-- post start -->
+                        <div id="post" >
+                            <h3>Hello friends</h3>
+                            <h4>Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptas asperiores, ea, quibusdam necessitatibus iusto placeat ut beatae, quod quia eligendi autem nihil at recusandae commodi ab ducimus. Rerum, recusandae dolore.</h4>
+                        </div>
+                    <!-- post end -->
+                    <!-- post start -->
+                        <div id="post" >
+                            <h3>Hi world </h3>
+                            <h4>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Accusamus voluptas tempora, minima cumque dolores harum inventore natus ea ad vero eos. Tenetur ullam optio esse quasi doloremque quaerat laborum harum!</h4>
+                        </div>
+                    <!-- post end -->
+                 </div>
+                <!-- posts end -->
+            </div>
+            <!-- post container end -->
+        </div>
+    <!-- main content end -->
+</body>
+<script>
+    function getPosts(userId){
+        let request = new XMLHttpRequest();
+        request.open("GET","https://jsonplaceholder.typicode.com/posts?userId=" + userId);
+        request.responseType = "json";
+        request.send();
+        request.onload = function(){
+            if(request.status >= 200 && request.status < 300){
+                let posts = request.response;
+                 document.getElementById("posts").innerHTML = ""
+                for(post of posts){
+                    let content = `
+                     <div id="post" >
+                            <h3>${post.title}</h3>
+                            <h4>${post.body}</h4>
+                     </div>  `
+                    document.getElementById("posts").innerHTML += content;
+                }
+            }else{
+                alert("error");
+            }
+        }
+    }
+    
+       function getUsers(){
+        let request = new XMLHttpRequest();
+        request.open("GET","https://jsonplaceholder.typicode.com/users");
+        request.responseType = "json";
+        request.send();
+        request.onload = function(){
+            if(request.status >= 200 && request.status < 300){
+                let users = request.response;
+                 document.getElementById("users").innerHTML = ""
+                for(user of users){
+                    let content = `
+                     <div id="user" onclick="userClicked(${user.id},this)">
+                            <h3>${user.name}</h3>
+                            <h3>${user.email}</h3>
+                     </div>  `
+                    document.getElementById("users").innerHTML += content;
+                }
+            }else{
+                alert("error");
+            }
+        }
+    }
+
+    getPosts(1)
+    getUsers()
+    function userClicked(id, element){
+        getPosts(id);
+        element.classList.add("selected");
+            let users = document.getElementsByClassName("selected");
+            for(user of users){
+                if(user != element){
+                    user.classList.remove("selected");
+                }
+            }
+    }
+</script>
+</html>
